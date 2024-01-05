@@ -29,7 +29,7 @@ Change local user account password:
 
 Create GPO report:
  
-    `Import-Module ActiveDirectory
+    Import-Module ActiveDirectory
     Import-Module GroupPolicy
 
     # identify the DC
@@ -41,7 +41,7 @@ Create GPO report:
 
     # use this to generate HTML report for all GPOs in the domain
     Get-GPOReport -All -Domain awesome.lab -Server $dc -ReportType HTML -Path 
-    C:\Users\Person\Desktop\AllGPOreport.html`
+    C:\Users\Person\Desktop\AllGPOreport.html
 
 ------------------------------------------------------------------
 
@@ -69,19 +69,19 @@ tasklist > c:\processes.txt
 
 wmic query examples from stack overflow
 
-`# Name and account for all services:
-wmic service get name,startname
+    # Name and account for all services:
+    wmic service get name,startname
 
-# started services only:
-wmic service where started=true get  name, startname
+    # started services only:
+    wmic service where started=true get  name, startname
 
-# services with specific pattern in name:
-wmic service where 'name like "%sql%"' get  name, startname
+    # services with specific pattern in name:
+    wmic service where 'name like "%sql%"' get  name, startname
 
-# nicely formatted as html table (and then opened in your browser):
-(wmic service where 'name like "%sql%"' get  name, startname /format:htable >out.html) && out.html
+    # nicely formatted as html table (and then opened in your browser):
+    (wmic service where 'name like "%sql%"' get  name, startname /format:htable >out.html) && out.html
 
-# Full syntax here: https://msdn.microsoft.com/en-us/library/aa394531%28v=vs.85%29.aspx`
+    # Full syntax here: https://msdn.microsoft.com/en-us/library/aa394531%28v=vs.85%29.aspx
 
 
 List listening ports/connections, PIDs, files responsible
