@@ -95,7 +95,9 @@ resmon.exe - the above plus process names and firewall rule status for the servi
 
 ## File Integrity
 
-Computes the cryptographic hash of a given file. Algorithms are: MD2 MD4 MD5 SHA1 SHA256 SHA384 SHA512. _certutil -hashfile C:\path\to\file SHA256_
+Computes the cryptographic hash of a given file. Algorithms are: MD2 MD4 MD5 SHA1 SHA256 SHA384 SHA512. 
+
+`certutil -hashfile C:\path\to\file SHA256`
 
 
 ------------------------------------------------------------------
