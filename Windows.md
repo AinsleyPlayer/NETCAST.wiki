@@ -90,10 +90,18 @@ List listening ports/connections, PIDs, files responsible
 Resource monitor
 resmon.exe - the above plus process names and firewall rule status for the service/application
 
-File Integrity
+
+------------------------------------------------------------------
+
+## File Integrity
+
 Computes the cryptographic hash of a given file. Algorithms are: MD2 MD4 MD5 SHA1 SHA256 SHA384 SHA512. _certutil -hashfile C:\path\to\file SHA256_
 
-Nix Handy Stuff
+
+------------------------------------------------------------------
+
+## Nix Handy Stuff
+
 `netstat -tunapl` - listening ports and processes` ps auxf` - process tree view `cat /etc/passwd` - list users
 
 
@@ -104,7 +112,7 @@ Nix Handy Stuff
 
 
 
-Where I found some things:
+Where I found some things and or copied from:
 
 https://github.com/mike-bailey/CCDC-Scripts/blob/master/WINDOWS.md
 
