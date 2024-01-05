@@ -28,18 +28,20 @@ Change local user account password:
 ## Active Directory
 
 Create GPO report:
+ 
+    `Import-Module ActiveDirectory
+    Import-Module GroupPolicy
 
-`Import-Module ActiveDirectory
-Import-Module GroupPolicy
+    # identify the DC
+    $dc = Get-ADDomainController -Discover -Service PrimaryDC
 
-#identify the DC
-$dc = Get-ADDomainController -Discover -Service PrimaryDC
+    # use this to generate HTML report for single GPO
+    Get-GPOReport -Name "A Group Policy Object" -Domain awesome.lab -Server $dc -ReportType HTML -Path 
+    C:\Users\Person\Desktop\GPOreport.html
 
-#use this to generate HTML report for single GPO
-Get-GPOReport -Name "A Group Policy Object" -Domain awesome.lab -Server $dc -ReportType HTML -Path C:\Users\Person\Desktop\GPOreport.html
-
-#use this to generate HTML report for all GPOs in the domain
-Get-GPOReport -All -Domain awesome.lab -Server $dc -ReportType HTML -Path C:\Users\Person\Desktop\AllGPOreport.html`
+    # use this to generate HTML report for all GPOs in the domain
+    Get-GPOReport -All -Domain awesome.lab -Server $dc -ReportType HTML -Path 
+    C:\Users\Person\Desktop\AllGPOreport.html`
 
 ------------------------------------------------------------------
 
