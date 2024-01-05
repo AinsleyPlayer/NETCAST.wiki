@@ -1,7 +1,7 @@
-### Powershell/Windows Shell
+# Powershell/Windows Shell
 
 
-# List Firewall Rules
+## List Firewall Rules
 
 Get all rules beginning with a string
 
@@ -13,7 +13,7 @@ Get all inbound rules beginning with a string
 
 ------------------------------------------------------------------
 
-# User Account Administration
+## User Account Administration
 
 Change AD user account password:
 
@@ -25,7 +25,7 @@ Change local user account password:
 
 ------------------------------------------------------------------
 
-# Active Directory
+## Active Directory
 
 Create GPO report:
 
@@ -43,7 +43,7 @@ Get-GPOReport -All -Domain awesome.lab -Server $dc -ReportType HTML -Path C:\Use
 
 ------------------------------------------------------------------
 
-# Event Logs
+## Event Logs
 
 Display local event logs
 
@@ -51,20 +51,48 @@ Display local event logs
 
 ------------------------------------------------------------------
 
-# Search for a specific event ID
+## Search for a specific event ID
 
 `wevtutil qe security /q:”*[System[(EventID=1102)]]” /c:5 /f:text /rd:true`
 
 /q: Specifies the query. The only thing you really need to change in here is the EventID, just replace it for the one you want. You can use truth operators in here as well as query specific alert levels. /c: specifies the number of events to display. (If you place nothing here, it will find all matching events) /f: Specifies the output type, by default it uses XML which can be difficult to read. /rd: This takes True or False. Set this to true in order to see the newest logs first.
 
-# Services, Processes, and Ports
+------------------------------------------------------------------
+
+## Services, Processes, and Ports
+
 List running processes and output to file
+
 tasklist > c:\processes.txt
 
 wmic query examples from stack overflow
 
+`# Name and account for all services:
+wmic service get name,startname
+
+# started services only:
+wmic service where started=true get  name, startname
+
+# services with specific pattern in name:
+wmic service where 'name like "%sql%"' get  name, startname
+
+# nicely formatted as html table (and then opened in your browser):
+(wmic service where 'name like "%sql%"' get  name, startname /format:htable >out.html) && out.html
+
+# Full syntax here: https://msdn.microsoft.com/en-us/library/aa394531%28v=vs.85%29.aspx`
 
 
+List listening ports/connections, PIDs, files responsible
+`netstat -anob`
+
+Resource monitor
+resmon.exe - the above plus process names and firewall rule status for the service/application
+
+File Integrity
+Computes the cryptographic hash of a given file. Algorithms are: MD2 MD4 MD5 SHA1 SHA256 SHA384 SHA512. _certutil -hashfile C:\path\to\file SHA256_
+
+Nix Handy Stuff
+`netstat -tunapl` - listening ports and processes` ps auxf` - process tree view `cat /etc/passwd` - list users
 
 
 
